@@ -7,13 +7,16 @@ const menuToggle = document.querySelector(".menu-toggle");
 const navbar = document.querySelector(".navbar");
 
 // Öppnar och stänger mobilmenyn vid klick
-menuToggle.addEventListener("click", () => {
-    const isOpen = navbar.classList.toggle("is-open");
+if(menuToggle && navbar){
 
-    // Uppdaterar menyns status för skärmläsare
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
-});
+    menuToggle.addEventListener("click", () => {
+        const isOpen = navbar.classList.toggle("is-open");
 
+        // Uppdaterar menyns status för skärmläsare
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+}
 
 /* ==========================
    Funktion för filteringknappar
@@ -83,108 +86,111 @@ filterButtons.forEach(button => {
 /* Hämtar formuläret */
 const form = document.querySelector("#contact-form");
 
-/* Hämtar formulärfälten */
-const nameInput = document.querySelector("#contact-name");
-const emailInput = document.querySelector("#contact-email");
-const subjectInput = document.querySelector("#contact-subject");
-const messageInput = document.querySelector("#contact-message");
+if (form){
 
-/* Hämtar statusmeddelandet */
-const formStatus = document.querySelector("#form-status");
+    /* Hämtar formulärfälten */
+    const nameInput = document.querySelector("#contact-name");
+    const emailInput = document.querySelector("#contact-email");
+    const subjectInput = document.querySelector("#contact-subject");
+    const messageInput = document.querySelector("#contact-message");
 
-/* Samlar alla formulärfält */
-const fields = [
-    nameInput,
-    emailInput,
-    subjectInput,
-    messageInput
-];
+    /* Hämtar statusmeddelandet */
+    const formStatus = document.querySelector("#form-status");
 
-/* Funktion som visar felmeddelande */
-function showError(input, message) {
+    /* Samlar alla formulärfält */
+    const fields = [
+        nameInput,
+        emailInput,
+        subjectInput,
+        messageInput
+    ];
 
-    /* Hämtar felmeddelandet som hör till fältet */
-    const error = document.querySelector("#" + input.id + "-error");
+    /* Funktion som visar felmeddelande */
+    function showError(input, message) {
 
-    /* Visar felet */
-    error.textContent = message;
-    input.classList.add("is-invalid");
-    input.setAttribute("aria-invalid", "true");
-}
+        /* Hämtar felmeddelandet som hör till fältet */
+        const error = document.querySelector("#" + input.id + "-error");
 
-/* Funktion som tar bort felmeddelande */
-function clearError(input) {
-
-    const error = document.querySelector("#" + input.id + "-error");
-
-    /* Tar bort felet */
-    error.textContent = "";
-    input.classList.remove("is-invalid");
-    input.setAttribute("aria-invalid", "false");
-}
-
-/* När användaren klickar på Send Message */
-form.addEventListener("submit", function(event) {
-
-    /* Hindrar formuläret från att ladda om sidan */
-    event.preventDefault();
-
-    /* Kontrollerar om formuläret är korrekt */
-    let isValid = true;
-
-    /* Tar bort gamla felmeddelanden */
-    fields.forEach(function(input) {
-        clearError(input);
-    });
-
-    formStatus.textContent = "";
-
-    /* Kontrollerar namn */
-    if (nameInput.value.trim() === "") {
-        showError(nameInput, "Please enter your name.");
-        isValid = false;
+        /* Visar felet */
+        error.textContent = message;
+        input.classList.add("is-invalid");
+        input.setAttribute("aria-invalid", "true");
     }
 
-    /* Kontrollerar e-postadress */
-    if (emailInput.value.trim() === "") {
-        showError(emailInput, "Please enter your email.");
-        isValid = false;
-    } else if (!emailInput.validity.valid) {
-        showError(emailInput, "Please enter a valid email.");
-        isValid = false;
+    /* Funktion som tar bort felmeddelande */
+    function clearError(input) {
+
+     const error = document.querySelector("#" + input.id + "-error");
+
+        /* Tar bort felet */
+        error.textContent = "";
+        input.classList.remove("is-invalid");
+        input.setAttribute("aria-invalid", "false");
     }
 
-    /* Kontrollerar ämne */
-    if (subjectInput.value === "") {
-        showError(subjectInput, "Please choose a subject.");
-        isValid = false;
-    }
+    /* När användaren klickar på Send Message */
+    form.addEventListener("submit", function(event) {
 
-    /* Kontrollerar meddelande */
-    if (messageInput.value.trim() === "") {
-        showError(messageInput, "Please write a message.");
-        isValid = false;
-    }
+        /* Hindrar formuläret från att ladda om sidan */
+        event.preventDefault();
 
-    /* Om alla fält är korrekta */
-    if (isValid === true) {
-        formStatus.textContent =
+        /* Kontrollerar om formuläret är korrekt */
+        let isValid = true;
+
+        /* Tar bort gamla felmeddelanden */
+        fields.forEach(function(input) {
+            clearError(input);
+         });
+
+        formStatus.textContent = "";
+
+        /* Kontrollerar namn */
+        if (nameInput.value.trim() === "") {
+            showError(nameInput, "Please enter your name.");
+            isValid = false;
+        }
+
+        /* Kontrollerar e-postadress */
+        if (emailInput.value.trim() === "") {
+            showError(emailInput, "Please enter your email.");
+            isValid = false;
+        } else if (!emailInput.validity.valid) {
+            showError(emailInput, "Please enter a valid email.");
+            isValid = false;
+        }
+
+        /* Kontrollerar ämne */
+        if (subjectInput.value === "") {
+            showError(subjectInput, "Please choose a subject.");
+            isValid = false;
+        }
+
+        /* Kontrollerar meddelande */
+        if (messageInput.value.trim() === "") {
+            showError(messageInput, "Please write a message.");
+            isValid = false;
+        }
+
+        /* Om alla fält är korrekta */
+        if (isValid === true) {
+            formStatus.textContent =
             "Thank you for your message! We will get back to you soon.";
-    } else {
+        } else {
 
         /* Flyttar fokus till första felaktiga fältet */
         const firstError = form.querySelector(".is-invalid");
         firstError.focus();
-    }
+        }
 
-});
+        });
 
-/* Tar bort fel när användaren ändrar ett fält */
-fields.forEach(function(input) {
+        /* Tar bort fel när användaren ändrar ett fält */
+        fields.forEach(function(input) {
 
-    input.addEventListener("input", function() {
-        clearError(input);
-        formStatus.textContent = "";
+            input.addEventListener("input", function() {
+            clearError(input);
+            formStatus.textContent = "";
+        });
+
     });
-
-});
+}
